@@ -1,0 +1,23 @@
+{
+  "name": "alehsanmt.github.io",
+  "version": "1.0.0",
+  "description": "",
+  "main": "sw.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/softwaresmaster/alehsanmt.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/softwaresmaster/alehsanmt.github.io/issues"
+  },
+  "homepage": "https://github.com/softwaresmaster/alehsanmt.github.io#readme",
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}
