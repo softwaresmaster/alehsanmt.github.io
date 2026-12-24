@@ -1,0 +1,66 @@
+/* Shared fixes for the Hyderabad, blog, policy and e-Tasbeeh pages. Loaded after each page's own styles. */
+html{scroll-padding-top:84px}
+.text-secondary,.text-muted{color:#b9b3a4!important}
+.footer-seo,.seo-local-section ul{font-size:.9rem}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #e8c874;outline-offset:3px;box-shadow:none}
+
+/* Headings: the gold line follows the heading's own alignment */
+h1,h2,h3{text-wrap:balance}
+.section-title.center,.text-center .section-title{text-align:center}
+.section-title:not(.center):after{left:0;transform:none}
+.text-center .section-title:after{left:50%;transform:translateX(-50%)}
+.content-section li::before,.policy-content li::before,li::before{display:none!important}
+li::marker{color:#d4af37}
+
+/* Buttons and tap targets */
+.btn-gold{background:#d4af37;color:#12100a}
+.btn-gold:hover{background:#e8c874;color:#12100a}
+.accordion-button{text-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.accordion-button{min-height:52px}
+.accordion-item{margin-bottom:1rem!important}
+.accordion-button.collapsed::after{filter:invert(76%) sepia(38%) saturate(600%) hue-rotate(6deg)}
+.accordion-button:not(.collapsed){color:#12100a!important}
+.accordion-button{font-family:Poppins,sans-serif;font-weight:500}
+.quick-reply{padding:9px 14px;font-size:.88rem;border-radius:20px}
+.navbar-toggler{min-width:48px;min-height:44px}
+.footer .row a{display:inline-block;padding-block:8px}
+
+/* Form fields: visible borders and hints */
+.form-control,.form-control.bg-dark-custom{background:#121212!important;color:#ece8dc!important;border:1px solid #6b6248!important;min-height:48px;font-size:1rem}
+.form-control::placeholder{color:#a8a294;opacity:1}
+
+.alert-dark{background:#1e1e1e;color:#ece8dc;border-color:rgba(212,175,55,.25)}
+a[href^="mailto:"]:not(.btn),.content-section a:not(.btn),.py-5 a:not([class]){color:#e8c874}
+
+/* Images */
+.blog-thumb{height:auto;aspect-ratio:1717/916}
+.float{box-shadow:0 4px 12px rgba(0,0,0,.4)}
+
+/* Full screen on phones, so nothing hides under the menu bar */
+.hero-section{padding-top:96px;padding-bottom:48px}
+@media(max-width:991px){
+  .navbar-collapse{padding-block:12px 16px;max-height:calc(100vh - 70px);overflow-y:auto}
+  .navbar .nav-link{padding-block:12px!important;border-bottom:1px solid rgba(255,255,255,.07)}
+  .mleft{margin-left:0}
+}
+@media(max-width:768px){
+  .hero-section{min-height:0}
+  .brand-logo{max-width:110px;margin-bottom:1rem}
+  .hero-section{padding-top:84px}
+  .hero-section br{display:none}
+  .hero-section .typewriter-text{display:block;margin-bottom:.5rem!important}
+  .lead{font-size:1.08rem}
+  .typewriter-text{white-space:normal;min-height:3.2em;border-right:0}
+  .container.py-5{padding-block:1rem!important}
+  form[data-enquiry] .btn{width:100%;margin:0 0 12px!important}
+  .hero-section .btn{width:calc(50% - 6px);margin:0!important;padding-inline:8px!important;font-size:1rem}
+  .content-section{padding:2.5rem 0}
+  .content-section h2{margin-top:2rem}
+  .float{width:52px;height:52px;left:16px;bottom:16px;font-size:1.7em}
+  .my-float{margin-top:12px}
+  .chatbot-container{right:16px;bottom:16px}
+  .chatbot-btn{width:52px;height:52px}
+  .chatbot-window{width:min(340px,calc(100vw - 32px))}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

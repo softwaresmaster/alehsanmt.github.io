@@ -554,17 +554,10 @@
         vertical-align: middle;
       }
     </style>
+    <link rel="stylesheet" href="assets/pages.css" />
   </head>
 
   <body>
-    <!-- Loading Screen -->
-    <div id="loader-wrapper">
-      <div class="loader-img">
-        <img src="images/loading-screen.gif" alt="Loading..." />
-      </div>
-      <div class="loader-section section-left"></div>
-      <div class="loader-section section-right"></div>
-    </div>
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark-custom fixed-top">
       <div class="container">
@@ -580,6 +573,8 @@
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-label="Toggle navigation"
         >
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -750,7 +745,7 @@
         <div class="row align-items-center">
           <div class="col-lg-6 mb-4 mb-lg-0">
             <img
-              src="images/wd.jpg"
+              loading="lazy" src="images/web-design-seo.webp"
               alt="Professional web design and digital marketing services in Hyderabad Telangana India"
               class="img-fluid rounded shadow-lg"
             />
@@ -1250,7 +1245,7 @@
         <div class="row">
           <div class="col-lg-6 mb-5 mb-lg-0">
             <img
-              src="images/backgrounds/bg-02.jpg"
+              loading="lazy" src="images/backgrounds/bg-02.webp"
               alt="FAQ — website design and digital marketing in Hyderabad"
               class="img-fluid rounded shadow-lg"
             />
@@ -1654,7 +1649,7 @@
             <div class="team-card text-center">
               <div class="team-img-container">
                 <img
-                  src="images/team-member1.jpg"
+                  loading="lazy" src="images/team-member1.webp"
                   alt="Syed Ehsan Ul Haq"
                   class="img-fluid rounded-circle team-img"
                 />
@@ -1690,7 +1685,7 @@
             <div class="team-card text-center">
               <div class="team-img-container">
                 <img
-                  src="images/team-member2.jpg"
+                  loading="lazy" src="images/team-member2.webp"
                   alt="Co-Founder & Social Media Specialist"
                   class="img-fluid rounded-circle team-img"
                 />
@@ -1724,7 +1719,7 @@
             <div class="team-card text-center">
               <div class="team-img-container">
                 <img
-                  src="images/team-member3.jpg"
+                  loading="lazy" src="images/team-member3.webp"
                   alt="Lead Developer"
                   class="img-fluid rounded-circle team-img"
                 />
@@ -2353,7 +2348,7 @@
     <script>
       // Loading screen
       $(window).on("load", function () {
-        $("#loader-wrapper").fadeOut("slow");
+        
       });
 
       // Counter animation

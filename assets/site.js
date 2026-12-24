@@ -5,6 +5,9 @@
     b.addEventListener("click", function () {
       b.setAttribute("aria-expanded", n.classList.toggle("open"));
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && n.classList.contains("open")) { n.classList.remove("open"); b.setAttribute("aria-expanded", "false"); b.focus(); }
+    });
     n.addEventListener("click", function (e) {
       if (e.target.closest("a")) { n.classList.remove("open"); b.setAttribute("aria-expanded", "false"); }
     });
@@ -25,6 +28,7 @@
   document.querySelectorAll("a[data-phone]").forEach(function (a) {
     a.href = "tel:+" + num[0]; a.textContent = num[1];
   });
+  document.querySelectorAll("a[data-tel]").forEach(function (a) { a.href = "tel:+" + num[0]; });
   document.querySelectorAll(".lines").forEach(function (ul) {
     var first = ul.querySelector("li[data-for]");
     ul.querySelectorAll('li[data-for="' + region + '"]').forEach(function (li) { if (first.dataset.for !== region) ul.insertBefore(li, first); });
