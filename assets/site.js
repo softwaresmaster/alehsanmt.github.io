@@ -49,4 +49,12 @@
       }
     });
   });
+  // Supporting partner: reveal the text once, when the section scrolls into view.
+  var p = document.querySelector(".partner");
+  if (p && "IntersectionObserver" in window) {
+    p.classList.add("wait");
+    new IntersectionObserver(function (e, o) {
+      if (e[0].isIntersecting) { p.classList.remove("wait"); o.disconnect(); }
+    }, { threshold: 0.3 }).observe(p);
+  }
 })();

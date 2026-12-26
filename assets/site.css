@@ -136,6 +136,33 @@ footer.site{border-top:1px solid var(--line);padding-block:52px 96px}
 .top-wa{min-height:42px;padding:6px 18px;font-size:.95rem;order:3}
 .lang-m,.bar{display:none}
 .services>div{display:flex;flex-direction:column}.services .ask{margin-top:auto;padding-top:16px;font-weight:600;text-underline-offset:4px}
+/* Supporting partner: the certificate drifts behind a faded layer, the text sits above both */
+.partner{position:relative;overflow:hidden;isolation:isolate;display:grid;align-items:center;min-height:620px;border-bottom:1px solid var(--line);text-align:center}
+.partner .sheet{position:absolute;z-index:-2;inset-inline:0;margin-inline:auto;top:50%;width:min(90vw,1080px);left:50%;right:auto;height:500px;margin:0;padding:34px 40px;border:1px solid var(--gold);outline:1px solid rgba(212,175,55,.6);outline-offset:-12px;border-radius:6px;background:linear-gradient(160deg,#3a3216,#1b180d 65%);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translate(-50%,-50%) rotate(-2deg);animation:sheet 18s ease-in-out infinite alternate}
+.partner .sheet img{width:62%;margin:26px auto 0}
+.partner .veil{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(12,12,11,.38) 0,rgba(12,12,11,.5) 28%,rgba(12,12,11,.82) 44%,rgba(12,12,11,.8) 72%,rgba(12,12,11,.6))}
+.partner .wrap{padding-block:200px 90px}
+.partner .eye{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:500;color:var(--text);margin:0}
+.partner .eye::after{content:"";display:block;width:120px;height:2px;margin:20px auto 22px;background:var(--gold)}
+.partner h2{font-size:clamp(1.9rem,4.6vw,3.5rem);line-height:1.5;color:var(--gold-light)}
+.partner h2 [lang=ar]{font-family:"El Messiri",serif;display:inline-block}
+.partner .sub{margin:14px 0 0;font-size:1.08rem}
+@keyframes sheet{from{transform:translate(-51%,-49%) rotate(-3deg)}to{transform:translate(-49%,-51%) rotate(-.5deg) scale(1.03)}}
+/* .wait is added by site.js, so everything stays visible without JavaScript */
+.partner .eye,.partner h2,.partner .sub{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.partner .eye::after{transition:transform 1s .35s ease}
+.partner h2{transition-delay:.45s}.partner .sub{transition-delay:.8s}
+.partner.wait .eye,.partner.wait h2,.partner.wait .sub{opacity:0;transform:translateY(26px)}
+.partner.wait .eye::after{transform:scaleX(0)}
+
+/* About page */
+.about h1{max-width:20ch;font-size:clamp(2.1rem,4.6vw,3.4rem)}.about h2{margin-top:clamp(44px,6vw,72px)}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.person{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.person>img{width:100%;aspect-ratio:1/1.08;object-fit:cover}
+.person .txt{padding:22px 24px 26px}.person p{margin:8px 0 0;color:var(--muted)}.person .role{color:var(--gold-light);font-weight:500;margin-top:4px}
+.nav a[aria-current]{color:var(--gold-light)}
+
 .band{background:var(--gold);color:#12100a}
 .band .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 40px;padding-block:40px}
 .band h2{color:inherit}.band p{margin:6px 0 0}
@@ -153,6 +180,7 @@ form .intro{margin:6px 0 0}
   .nav.open{display:flex}.nav a{padding-block:13px;border-bottom:1px solid rgba(255,255,255,.06)}.nav .lang{margin-top:16px;text-align:center}
   .lands{grid-template-columns:repeat(3,1fr)}.lands a{border-bottom:1px solid var(--line)}
   .split,.works,.plans,.cols{grid-template-columns:1fr}
+  .people{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
   .services{grid-template-columns:1fr 1fr}
   .nums{grid-template-columns:1fr 1fr}
   .cols{grid-template-columns:1fr 1fr}.cols>:first-child{grid-column:1/-1}
@@ -163,6 +191,7 @@ form .intro{margin:6px 0 0}
   .top-wa{order:0;margin-inline-start:auto}.burger{margin-inline-start:0}.top .wrap{gap:12px}
 }
 @media(max-width:600px){
+  .partner{min-height:560px}.partner .sheet{width:620px;height:460px;padding:28px 20px}.partner .wrap{padding-block:180px 70px}
   /* One-tap contact stays at the bottom of the screen; it replaces the round button and the header button */
   .wa,.top-wa{display:none}
   .bar{display:grid;grid-template-columns:2fr 1fr;gap:10px;position:fixed;inset-inline:0;bottom:0;z-index:15;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,12,11,.96);border-top:1px solid var(--line)}
@@ -172,5 +201,6 @@ form .intro{margin:6px 0 0}
   .brand{gap:8px;font-size:.9rem}.brand img{height:36px}.burger{padding:9px 12px}
   .band .btn{width:100%}
 .hero .wrap,.hero.country .wrap{padding-block:48px}.social{display:grid;grid-template-columns:1fr 1fr}.lands a{padding:16px 6px;display:grid;place-items:center}.wa{width:52px;height:52px;bottom:16px;inset-inline-end:16px}.legal span{flex-basis:100%}.steps{margin-top:8px}.services,.facts,.two{grid-template-columns:1fr}.row .btn{width:100%}}
+@media(min-width:901px) and (max-width:1160px){.nav{gap:14px}.nav a{font-size:.87rem}.top .wrap{gap:14px}.brand{font-size:.9rem}.top-wa{padding-inline:12px}}
 @media(min-width:901px){#how .split>:first-child{position:sticky;top:110px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.partner .sheet{animation:none}.partner *,.partner .eye::after{transition:none!important}}
